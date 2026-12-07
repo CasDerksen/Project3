@@ -1,0 +1,4 @@
+,notebook,locatie,target,resolutie,testperiode,MAE,RMSE,MAE dag 1,MAE dag 2,MAE dag 3,rolling MAE,rolling RMSE,trainingstijd (s),voorspeltijd (s),modelgrootte (MB)
+Zelfde tijd gisteren,15b_Persistence_carport_gen_v2,carport,generation,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",3733.1,8163.7,3596.5,3758.1,3844.3,3757.3,7088.3,0.0,0.0023,0.0024
+Persistence dag,15b_Persistence_carport_gen_v2,carport,generation,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",3733.1,8163.7,3596.5,3758.1,3844.3,3757.3,7088.3,,,
+Persistence week,15b_Persistence_carport_gen_v2,carport,generation,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",4098.0,8556.5,4029.1,4079.2,4185.7,4213.1,7743.2,,,

@@ -1,0 +1,5 @@
+,notebook,locatie,target,resolutie,testperiode,MAE,RMSE,MAE dag 1,MAE dag 2,MAE dag 3,rolling MAE,rolling RMSE,trainingstijd (s),voorspeltijd (s),modelgrootte (MB)
+SARIMA,10b_Carport_Generation_SARIMAX_v2,carport,generation,1 uur (gescoord op 5 min),"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",2971.5,6159.9,3005.9,2912.5,2995.9,2979.2,5676.1,35.4,50.1,0.002
+SARIMAX,10b_Carport_Generation_SARIMAX_v2,carport,generation,1 uur (gescoord op 5 min),"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",3217.6,4809.9,3198.0,3208.2,3246.6,3168.6,4487.6,58.7,78.5,0.002
+Seasonal naive (24u),10b_Carport_Generation_SARIMAX_v2,carport,generation,1 uur (gescoord op 5 min),"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",3733.1,8163.7,3596.5,3758.1,3844.3,3757.3,7088.3,,,
+Laatste waarde,10b_Carport_Generation_SARIMAX_v2,carport,generation,1 uur (gescoord op 5 min),"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",7628.1,13144.6,7525.1,7637.4,7721.7,5610.9,9866.8,,,

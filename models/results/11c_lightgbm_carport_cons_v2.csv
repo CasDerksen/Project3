@@ -1,0 +1,4 @@
+,notebook,locatie,target,resolutie,testperiode,MAE,RMSE,MAE dag 1,MAE dag 2,MAE dag 3,rolling MAE,rolling RMSE,trainingstijd (s),voorspeltijd (s),modelgrootte (MB)
+LightGBM,11c_LightGBM_carport_cons_v2,carport,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",1501.3,3344.1,1403.0,1494.8,1606.0,1533.4,3268.1,6.2,0.5,0.028
+Persistence dag,11c_LightGBM_carport_cons_v2,carport,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",2268.2,4193.7,2258.3,2153.7,2392.4,2282.1,4113.6,,,
+Persistence week,11c_LightGBM_carport_cons_v2,carport,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",2176.0,4128.1,2089.9,2159.9,2278.2,2200.2,4011.8,,,
