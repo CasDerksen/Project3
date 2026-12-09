@@ -8,7 +8,7 @@ models/PatchTST/lightning_logs/
 
 #Parquet-bestanden (data en rolling uitkomsten)
 *.parquet
-
+*.csv
 #Python cache
 __pycache__/
 *.pyc
