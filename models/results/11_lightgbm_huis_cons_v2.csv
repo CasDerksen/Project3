@@ -1,0 +1,4 @@
+,notebook,locatie,target,resolutie,testperiode,MAE,RMSE,MAE dag 1,MAE dag 2,MAE dag 3,rolling MAE,rolling RMSE,trainingstijd (s),voorspeltijd (s),modelgrootte (MB)
+LightGBM,11_LightGBM_huis_cons_v2,huis,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",396.6,647.5,396.6,394.6,398.7,390.2,624.1,24.5,0.9,2.394
+Persistence dag,11_LightGBM_huis_cons_v2,huis,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",525.7,841.7,534.0,520.0,523.2,517.0,818.7,,,
+Persistence week,11_LightGBM_huis_cons_v2,huis,consumption,5 min,"4 seizoensvensters, 2025-07-03 t/m 2026-04-06",515.1,837.1,511.9,514.8,518.7,508.6,818.0,,,

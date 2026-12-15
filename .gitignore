@@ -5,7 +5,7 @@ venv/
 prepared_data/
 models/saved_models/
 models/PatchTST/lightning_logs/
-
+raw_data_per_submap/
 #Parquet-bestanden (data en rolling uitkomsten)
 *.parquet
 *.csv

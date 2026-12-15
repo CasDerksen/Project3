@@ -228,3 +228,17 @@ def seasonal_naive(df):
         return np.tile(laatste_dag, (1, 3))
 
     return voorspel
+
+
+def laatste_waarde(df):
+    """Baseline: de laatste bekende meting vóór het forecastmoment, de hele horizon herhaald.
+
+    Voor de korte horizons (5 tot 60 minuten) is dit een eerlijkere tegenstander dan seasonal naive.
+    """
+    echt = pd.Series(df["pow_w"].to_numpy(dtype=float)).ffill().fillna(0.0).to_numpy()
+
+    def voorspel(origins):
+        laatste = echt[np.asarray(origins, dtype=int) - 1]
+        return np.repeat(laatste[:, None], MAX_HORIZON, axis=1)
+
+    return voorspel
