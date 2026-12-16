@@ -1,4 +1,4 @@
-"""Variabelen voor notebook 20_Nilm_transferlearning.
+"""Variabelen voor de NILM-notebooks (20_Nilm_transferlearning en 22_Nilm_evaluatie).
 
 Zelfde opzet als de `params_appliance` uit de repo transferNILM (Arguments.py):
 per apparaat de drempel, het maximale vermogen en het gemiddelde en de
@@ -12,6 +12,9 @@ Gebruik in een notebook (de naam begint met een cijfer, dus via importlib):
 De gemiddelden en standaardafwijkingen zijn berekend op de train-data
 (vensters uit 06_Dataprep_v3). Notebook 20 rekent ze in stap 5 opnieuw uit en
 laat het verschil zien, zodat te controleren is of ze nog kloppen.
+
+De gedeelde functies (data laden, invoervensters, model, scores) staan in
+nilm_functies.py.
 """
 
 #Locatie en reeks: dezelfde als SARIMAX in notebook 10c
@@ -33,6 +36,10 @@ INVOER_LENGTE = 49
 #Deel van het invoervenster dat echt gemeten moet zijn, anders valt het venster af
 MIN_DEKKING = 0.9
 
+#Train-data alleen tot deze datum gebruiken, bijvoorbeeld "2026-03-15". None = alle train-data
+#Vanaf half maart 2026 reageert het totaalverbruik niet meer op de apparaten (zie 22_Nilm_evaluatie, stap 6.3)
+TRAIN_TOT = None
+
 #Normalisatie van het totaalverbruik (train, pow_imputed), in W
 #In de repo: aggregate_mean = 522 en aggregate_std = 814
 TOTAAL_MEAN = 661.7
@@ -44,6 +51,10 @@ TOTAAL_STD = 744.3
 #on_power_threshold  vanaf dit vermogen (W) telt het apparaat als "aan"
 #max_on_power        hoger kan het apparaat niet (W), metingen en voorspellingen worden hierop afgekapt
 #mean, std           normalisatie van het apparaat (train), in W
+#samenvoegen_minuten momenten "aan" die minder dan dit uit elkaar liggen horen bij dezelfde beurt
+#                    (een vaatwasser verwarmt twee keer, met ongeveer een uur ertussen)
+#beurt_min_piek      een beurt telt pas als het apparaat minstens één keer boven dit vermogen (W) komt,
+#                    dat is de verwarmfase. Losse pieken van het draaien of centrifugeren zijn geen beurt
 APPARATEN = {
     "wasmachine": {
         "ename": "wasmachine-16eda211b788",
@@ -52,7 +63,9 @@ APPARATEN = {
         "on_power_threshold": 200,
         "max_on_power": 2000,
         "mean": 31.6,
-        "std": 135.2},
+        "std": 135.2,
+        "samenvoegen_minuten": 30,
+        "beurt_min_piek": 800},
     "vaatwasser": {
         "ename": "wcdskeukeneilandenvaatwasser-16eda211b788",
         "label": "Vaatwasser (keukengroep)",
@@ -60,7 +73,9 @@ APPARATEN = {
         "on_power_threshold": 500,
         "max_on_power": 2300,
         "mean": 65.2,
-        "std": 250.0}}
+        "std": 250.0,
+        "samenvoegen_minuten": 90,
+        "beurt_min_piek": 800}}
 
 #De andere groepen in het huis. Samen met de apparaten hierboven vormen ze het totaalverbruik
 OVERIGE_GROEPEN = ["boiler-16eda211b788", "overig-16eda211b788"]
@@ -86,10 +101,18 @@ SEED = 42
 #None = alle train-data. Met bijvoorbeeld 30 is te zien wat transfer learning oplevert bij weinig data
 DOEL_TRAIN_DAGEN = None
 
+#Evaluatie (notebook 22)
+#Welk vaatwassermodel in de grafieken staat: "transfer" of "nul" (vanaf nul getraind)
+DOEL_VARIANT = "transfer"
+#Een beurt telt als gevonden als het model binnen deze marge voor of na de beurt ook "aan" zegt
+BEURT_MARGE_MINUTEN = 15
+
 #SARIMAX-model van het totaalverbruik (opgeslagen door notebook 10c)
 SARIMAX_MODEL = "10c_sarimax_huis_consumption_v2.pkl"
 #Eén forecast per dag om middernacht, zoveel uur vooruit
 SARIMAX_HORIZON_UREN = 24
+#Een week vooruit: één forecast aan het begin van elk testvenster
+SARIMAX_WEEK_UREN = 7 * 24
 #Minder bekende uren dan dit in de historie: geen forecast (zelfde als 10c)
 SARIMAX_MIN_BEKEND_UREN = 48
 
